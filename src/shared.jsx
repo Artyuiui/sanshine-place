@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { bindRoomStream } from './live-events.mjs'
 import {
   DoorOpen,
   BedDouble,
@@ -93,15 +94,16 @@ export function useLive() {
     const connect = () => {
       if (!window.EventSource) return
       stream?.close()
-      stream = new EventSource('/api/events')
-      stream.onmessage = () => {
-        last = Date.now()
-        refresh()
-      }
-      stream.addEventListener('ping', () => {
-        last = Date.now()
+      const current = new EventSource('/api/events')
+      stream = current
+      bindRoomStream(current, {
+        isCurrent: () => stream === current,
+        onActivity: () => {
+          last = Date.now()
+        },
+        refresh,
+        markOffline: () => setOnline(false),
       })
-      stream.onerror = () => setOnline(false)
     }
     connect()
     const checkAlive = setInterval(() => {
@@ -127,7 +129,9 @@ export function useLive() {
     }
     refresh()
     return () => {
-      stream?.close()
+      const previous = stream
+      stream = undefined
+      previous?.close()
       clearInterval(checkAlive)
       clearInterval(fallback)
       document.removeEventListener('visibilitychange', resume)
