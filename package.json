@@ -1,0 +1,34 @@
+{
+  "name": "sanshine-place",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "start": "node --env-file-if-exists=.env server/main.mjs",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "setup": "node scripts/setup.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/prompt": "^5.3.1",
+    "express": "^5.3.0",
+    "lucide-react": "^1.91.0",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2"
+  }
+}

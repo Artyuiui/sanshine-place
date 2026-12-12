@@ -1,0 +1,12 @@
+**
+!package*.json
+!public/
+!public/**
+!index.html
+!vite.config.js
+!src/
+!src/**
+!server/
+!server/**
+!scripts/
+!scripts/**

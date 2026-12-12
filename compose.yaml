@@ -1,0 +1,17 @@
+name: sanshine
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Generate .env with npm run setup}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      BACKUP_DAYS: ${BACKUP_DAYS:-14}
+    volumes:
+      - records:/data
+      - ./backups/production:/backups
+volumes:
+  records:

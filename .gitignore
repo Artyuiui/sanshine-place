@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+backups/
+data/
+test-results/
+*.sqlite*
+*.log
+
+# Local distribution archive
+/Sanshine-Place.zip

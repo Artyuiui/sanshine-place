@@ -1,0 +1,230 @@
+.screen {
+  isolation: isolate;
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  background: #231e17;
+  color: #fff;
+}
+.tv {
+  position: fixed;
+  inset: 0;
+}
+.idle {
+  cursor: none;
+}
+.preview {
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 12px;
+}
+.media,
+.media img,
+.media video,
+.media:after,
+.screen-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.media {
+  z-index: -1;
+}
+.media img,
+.media video {
+  object-fit: cover;
+}
+.media img {
+  opacity: 0;
+  transition: opacity 1.3s;
+}
+.media img.show {
+  opacity: 1;
+}
+.media:after {
+  content: '';
+  background:
+    linear-gradient(90deg, #1e1a16eb 1%, #1c1813bf 32%, #16130935 83%),
+    linear-gradient(#100f0c72, transparent 34%, transparent 68%, #120e09ac);
+}
+.bad-video {
+  position: absolute;
+  bottom: 1%;
+  font-size: 2.2cqw;
+  color: #fff;
+  right: 2%;
+  z-index: 2;
+}
+.screen-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6.5cqh 5.8cqw;
+}
+.screen-content header,
+.screen-content footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+.screen-content .brand {
+  font-size: min(2.5cqw, 5.3cqh);
+}
+.screen-time {
+  text-align: right;
+  font-size: min(1.5cqw, 3.7cqh);
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.screen-time b {
+  font-weight: 500;
+  border-left: 1px solid #ffffff66;
+  padding-left: 1.5cqw;
+}
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: min(1.8cqh, 1.4cqw);
+}
+.welcome {
+  font-size: min(2.3cqw, 4.2cqh);
+  color: #f7e8d2;
+  white-space: normal;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.welcome:empty {
+  display: none;
+}
+.sign-caption {
+  font-size: min(5.6cqw, 9.8cqh);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #f2cb83;
+  letter-spacing: -0.02em;
+}
+.sign-count {
+  font-size: min(5.4cqw, 9.6cqh);
+  display: flex;
+  align-items: baseline;
+  line-height: 1.15;
+  gap: 2.4cqw;
+  font-weight: 500;
+}
+.sign-count strong {
+  font-size: min(19cqw, 34cqh);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.sign-full {
+  font-size: min(13cqw, 24cqh);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.unavailable {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  font-size: 4cqw;
+}
+.unavailable svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.screen-content footer {
+  font-size: min(2cqw, 4cqh);
+  font-weight: 550;
+}
+.screen-content footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  overflow-wrap: anywhere;
+}
+.screen-content footer span:last-child {
+  font-size: 0.9em;
+  margin-left: auto;
+  letter-spacing: 0.03em;
+}
+.screen-content footer svg {
+  color: #f2cb83;
+  width: 1em;
+  height: 1em;
+}
+.fullscreen {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  right: 2vw;
+  bottom: 14vh;
+  font-size: 14px;
+  transition: opacity 0.3s;
+}
+.idle .fullscreen:not(:focus-within) {
+  opacity: 0;
+}
+.fullscreen button {
+  display: grid;
+  place-items: center;
+  background: #1a191788;
+  border: 1px solid #ffffff70;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+@container (aspect-ratio < 5/4) {
+  .screen-content {
+    padding: 5cqh 6cqw;
+  }
+  .screen-content .brand {
+    font-size: 3.85cqw;
+  }
+  .screen-time {
+    flex-direction: column-reverse;
+    gap: 0;
+    align-items: end;
+    font-size: 2.25cqw;
+  }
+  .screen-time b {
+    padding: 0;
+    border: 0;
+    font-size: 3.25cqw;
+  }
+  .media::after {
+    background:
+      linear-gradient(90deg, #191611c9, transparent), linear-gradient(#100f0c72, #08080365, #120e09b5);
+  }
+  .sign {
+    gap: 2cqh;
+  }
+  .sign-caption {
+    font-size: 8cqw;
+  }
+  .sign-count {
+    font-size: 10cqw;
+    gap: 4cqw;
+  }
+  .sign-count strong {
+    font-size: min(34cqw, 36cqh);
+  }
+  .sign-full {
+    font-size: 17cqw;
+  }
+  .welcome {
+    font-size: 3.7cqw;
+    max-width: 100%;
+  }
+  .screen-content footer {
+    font-size: 3.2cqw;
+  }
+  .unavailable {
+    font-size: 5.4cqw;
+  }
+}
